@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Feedback</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 50px 40px;
+      border-radius: 25px;
+      width: 500px;
+      max-width: 95%;
+      box-shadow: 0 12px 50px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #66a6ff, #89f7fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      margin-bottom: 6px;
+      font-weight: bold; 
+      font-size: 16px;
+      color: #444;
+      align-self: flex-start;
+    }
+
+    input, textarea, select {
+      width: 90%;
+      padding: 16px 18px;
+      border: 2px solid #ddd;
+      border-radius: 14px;
+      font-size: 16px;
+      background: #f9f9f9;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #66a6ff;
+      background: #fff;
+      outline: none;
+      box-shadow: 0 0 10px rgba(102, 166, 255, 0.4);
+    }
+
+    textarea {
+      resize: none;
+      height: 130px;
+    }
+
+    button {
+      width: 90%;
+      padding: 16px;
+      margin-top: 30px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #66a6ff, #5efce8);
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #5a8dfd, #4edbcc);
+      box-shadow: 0 8px 25px rgba(102, 166, 255, 0.4);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>We Value Your Feedback</h1>
+    <form id="feedbackForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" required>
+
+      <label for="rating">Rate Our Service</label>
+      <select id="rating" required>
+        <option value="">--Select--</option>
+        <option value="Excellent ⭐⭐⭐⭐⭐">Excellent ⭐⭐⭐⭐⭐</option>
+        <option value="Good ⭐⭐⭐⭐">Good ⭐⭐⭐⭐</option>
+        <option value="Average ⭐⭐⭐">Average ⭐⭐⭐</option>
+        <option value="Poor ⭐⭐">Poor ⭐⭐</option>
+        <option value="Very Bad ⭐">Very Bad ⭐</option>
+      </select>
+
+      <label for="comments">Your Comments</label>
+      <textarea id="comments" placeholder="Share your thoughts with us..."></textarea>
+
+      <button type="submit">Submit Feedback</button>
+    </form>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbz7bC6r6j5vfOq5dL--mloqufC5GDMWZ8bn-quK_EdHVkmTxdmDGPt21tZKDF4Q5JQw3g/exec"; // Google Apps Script Web App URL
+    const form = document.getElementById("feedbackForm");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        rating: document.getElementById("rating").value,
+        comments: document.getElementById("comments").value
+      };
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(res => res.text())
+      .then(response => {
+        alert("✅ Thank you, " + data.name + "! Your feedback has been submitted.");
+        form.reset();
+      })
+      .catch(err => {
+        alert("❌ Error saving feedback!");
+        console.error(err);
+      });
+    });
+  </script>
+</body>
+</html>
